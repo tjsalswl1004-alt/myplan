@@ -1,38 +1,624 @@
-.App {
-  text-align: center;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: #f0f2f5;
+  color: #333;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.app {
   min-height: 100vh;
+}
+
+.header {
+  background: linear-gradient(135deg, #60a5fa, #93c5fd);
+  color: white;
+  padding: 24px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.header p {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+.weather {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.25);
+  border: 1.5px solid rgba(255,255,255,0.5);
+  padding: 12px 20px;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.weather-icon {
+  font-size: 36px;
+}
+
+.weather-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.weather-city {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 1;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.weather-temp {
+  font-size: 24px;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  line-height: 1.1;
+}
+
+.weather-desc {
+  font-size: 14px;
+  opacity: 1;
+  font-weight: 500;
+}
+
+.react-calendar__tile.holiday abbr {
+  color: #ef4444 !important;
+  font-weight: 600;
+}
+
+.holiday-label {
+  text-align: center;
+  font-size: 13px;
+  color: #ef4444;
+  font-weight: 600;
+  margin: 8px 0 4px;
+}
+
+.tile-content {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 2px;
+}
+
+.cal-holiday {
+  font-size: 8px;
+  color: #ef4444;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cal-dots {
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+}
+
+.content {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  flex: 1;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.card h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #1e293b;
+  padding-left: 12px;
+  border-left: 4px solid #60a5fa;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-row input:focus {
+  border-color: #60a5fa;
+}
+
+.input-row input[type='number'] {
+  width: 80px;
+  flex: none;
+}
+
+.input-row button {
+  padding: 10px 18px;
+  background: #60a5fa;
   color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
-.App-link {
-  color: #61dafb;
+.input-row button:hover {
+  background: #3b82f6;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+.chart-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.empty {
+  text-align: center;
+  color: #aaa;
+  font-size: 14px;
+  padding: 40px 0;
+}
+
+.schedule-list,
+.todo-list {
+  list-style: none;
+  margin-top: 8px;
+}
+
+.todo-list {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.schedule-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.schedule-list .name {
+  flex: 1;
+  font-size: 14px;
+}
+
+.schedule-list .hours {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.todo-list li {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.todo-item-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.todo-list li input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #d1d5db;
+  border-radius: 5px;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: all 0.15s;
+}
+
+.todo-list li input[type='checkbox']:checked {
+  background: #60a5fa;
+  border-color: #60a5fa;
+}
+
+.todo-list li input[type='checkbox']:checked::after {
+  content: '✓';
+  position: absolute;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.todo-list li span.task-text {
+  flex: 1;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.todo-list li span.task-text:hover {
+  color: #3b82f6;
+}
+
+.todo-list li.done span {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.memo-dot {
+  width: 6px;
+  height: 6px;
+  background: #60a5fa;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.memo-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.memo-modal {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  width: 360px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.memo-modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  padding-left: 10px;
+  border-left: 4px solid #60a5fa;
+}
+
+.memo-modal-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: 'Noto Sans KR', sans-serif;
+  color: #374151;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+  line-height: 1.6;
+}
+
+.memo-modal-textarea:focus {
+  border-color: #60a5fa;
+}
+
+.memo-view {
+  min-height: 60px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.memo-empty {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.memo-link {
+  color: #3b82f6;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.memo-link:hover {
+  color: #1d4ed8;
+}
+
+.memo-modal-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.memo-cancel-btn {
+  padding: 8px 18px;
+  background: #f3f4f6;
+  color: #6b7280;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.memo-cancel-btn:hover {
+  background: #e5e7eb;
+}
+
+.memo-save-btn {
+  padding: 8px 18px;
+  background: #60a5fa;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.memo-save-btn:hover {
+  background: #3b82f6;
+}
+
+.del-btn {
+  background: none;
+  border: none;
+  color: #d1d5db;
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.del-btn:hover {
+  color: #ef4444;
+}
+
+.del-btn.forever {
+  font-size: 14px;
+}
+
+.total {
+  text-align: right;
+  font-size: 13px;
+  color: #9ca3af;
+  margin-top: 12px;
+}
+
+.heatmap {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.heatmap-label {
+  text-align: center;
+  font-size: 11px;
+  color: #9ca3af;
+  padding: 2px 0;
+}
+
+.heatmap-cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+  cursor: default;
+}
+
+.heatmap-cell.dark {
+  color: #ffffff;
+}
+
+.heatmap-cell.today {
+  outline: 2px solid #60a5fa;
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #9ca3af;
+  margin-bottom: 6px;
+}
+
+.legend-box {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.error {
+  color: #ef4444;
+  font-size: 13px;
+  margin-bottom: 10px;
+  background: #fef2f2;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.react-calendar ul,
+.react-calendar li {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.react-calendar__month-view__weekdays abbr {
+  text-decoration: none;
+}
+
+.react-calendar {
+  width: 100%;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 15px;
+  overflow: hidden;
+}
+
+.react-calendar__navigation {
+  height: 48px;
+}
+
+.react-calendar__navigation button {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.react-calendar__tile {
+  padding: 14px 6px;
+}
+
+.react-calendar__tile--active {
+  background: #bfdbfe !important;
+  border-radius: 8px;
+  color: #1e40af !important;
+}
+
+.react-calendar__tile--rangeStart,
+.react-calendar__tile--rangeEnd {
+  background: #bfdbfe !important;
+  border-radius: 8px;
+  color: #1e40af !important;
+}
+
+.react-calendar__tile--rangeBetween {
+  background: #bfdbfe !important;
+  border-radius: 0;
+  color: #1e40af !important;
+}
+
+.react-calendar__tile--now {
+  background: #dbeafe;
+  border-radius: 8px;
+}
+
+.react-calendar__tile:enabled:hover {
+  border-radius: 8px;
+}
+
+.cal-dot {
+  width: 5px;
+  height: 5px;
+  background: #60a5fa;
+  border-radius: 50%;
+  margin: 2px auto 0;
+}
+
+.todo-mode-toggle {
+  display: flex;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.todo-mode-toggle button {
+  padding: 0 10px;
+  height: 38px;
+  border: none;
+  background: white;
+  font-size: 12px;
+  font-weight: 500;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.todo-mode-toggle button.active {
+  background: #60a5fa;
+  color: white;
+  font-weight: 600;
+}
+
+.todo-badge {
+  font-size: 11px;
+  background: #dbeafe;
+  color: #3b82f6;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+  flex: none;
+  white-space: nowrap;
+}
+
+.date-label {
+  display: none;
+}
+
+.range-label {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #60a5fa;
+  margin: 8px 0 4px;
+}
+
+@media (max-width: 900px) {
+  .content {
+    flex-direction: column;
   }
 }
