@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import Calendar from 'react-calendar';
 import 'react-calendar/dist/Calendar.css';
@@ -132,7 +132,7 @@ function App() {
     fetchStats();
     fetchCompletedDates();
     fetchWeather();
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!leftCardRef.current) return;
@@ -148,7 +148,7 @@ function App() {
   useEffect(() => {
     fetchTodos();
     fetchDateStatus();
-  }, [selectedDate]);
+  }, [selectedDate]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function fetchWeather() {
     try {
